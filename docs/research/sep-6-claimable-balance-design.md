@@ -1,0 +1,10 @@
+# SEP-6 to a non-TAD account: proposal notes
+
+This is an implementation design for discussion, not a deployed SEP-6 feature or authorization to move an investor's assets. Keep the anchor's policy decision separate from Stellar's ability to create a claimable balance.
+
+1. **Start the request.** Follow [SEP-6](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md) discovery, authentication, quote, and transaction-status requirements for the specific withdrawal flow selected. Do not imply the destination wallet is already registered or use Stellar federation as proof of account ownership.
+2. **Resolve and approve the destination.** Confirm the Stellar network and destination type. For a classic asset, distinguish account identity, issuer restrictions, and the destination's ability to claim or hold the asset. Reject unresolved contract identities in the initial implementation; define contract resolution separately.
+3. **Design idempotent submission.** Record a request-unique key and immutable asset, amount, claimant, and deadline parameters before submission. Reconcile ambiguous responses against ledger outcomes before retrying. Record the ledger transaction and balance identifiers without publishing investor identity.
+4. **Separate escrow from completion.** A successfully created [claimable balance](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0023.md) is not proof that the recipient claimed it. Define how the SEP-6 status maps to creation, claim, expiry or reclaim, and ledger reconciliation. An expiry or reclaim path and any terms need approval before rollout.
+
+Validate in a nonproduction environment using synthetic accounts only. Cover valid claim; missing trustline; restricted asset; stale quote; replay with changed inputs; timeout after submission; expiry followed by reclaim; two claim attempts; and reconciliation after a restart. Before implementation, decide who can create, claim, reclaim, and approve the accounting and recordkeeping changes.
