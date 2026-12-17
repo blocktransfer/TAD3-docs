@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">CladPro draft mark</title>
+  <path fill="#113847" d="M7 15 25 4h14l18 11v34L39 60H25L7 49z"/>
+  <path fill="none" stroke="#f6f3e9" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M29 16H20l-6 9v14l6 9h9m6-32h9l6 9v14l-6 9h-9"/>
+  <path fill="none" stroke="#96dbc6" stroke-linecap="round" stroke-width="4" d="M24 32h16"/>
+  <circle cx="24" cy="32" r="4" fill="#96dbc6"/>
+  <circle cx="40" cy="32" r="4" fill="#96dbc6"/>
+</svg>
