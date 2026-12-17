@@ -54,4 +54,5 @@ https://asperchair.bryan-schwartz.com/wp-content/uploads/articles/SEC-Rule-144A-
 144
 sec-4a
 144a
+offerings/index
 ```

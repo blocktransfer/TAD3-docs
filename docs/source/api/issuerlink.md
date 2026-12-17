@@ -28,4 +28,4 @@ IssuerLink enables issuer operators to authenticate with a desktop console by pa
 
 ## Roadmap callouts
 - Session validation still uses bespoke JSON in the `Authorization` header; future work should migrate to WalletConnect or a signed JWT with CSRF protection.
-- `verifyUser` contains TODOs for encoding a secure cookie and persisting issuer context atomically—plan to wire those before broad rollout.
+- `verifyUser` contains TODOs for encoding a secure cookie and persisting issuer context atomically â€” plan to wire those before broad rollout.

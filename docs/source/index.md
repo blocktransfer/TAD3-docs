@@ -51,6 +51,7 @@ markets
 :maxdepth: 1
 
 oversight
+regs/us/index
 ```
 
 ```{toctree}

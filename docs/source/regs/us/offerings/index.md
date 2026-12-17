@@ -51,7 +51,6 @@ https://asperchair.bryan-schwartz.com/wp-content/uploads/articles/SEC-Rule-144A-
 :caption: Concepts:
 :hidden:
 
-144
-sec-4a
-144a
+d/506b
+d/506c
 ```

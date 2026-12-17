@@ -2,12 +2,7 @@
 
 Understanding the lifecycle of a stock is essential for grasping the complex infrastructure of the stock market. From its initial issuance to various corporate actions, each stage plays a critical role in the overall ecosystem. This guide will explore the primary issuance of stocks, secondary trading activities, and the various corporate actions that can affect a stock's journey.
 
-![lifecycle-broad](imgs/lifecycle.png)
-
-
 ## Primary Issuance
-(from img, extra info here)
-
 ### Underwritten IPO
 An underwritten Initial Public Offering (IPO) involves investment banks underwriting the shares, setting the initial price, and selling them to the public. This process helps companies raise capital and transition from private to public ownership.
 
@@ -19,8 +14,6 @@ Private placements involve selling securities to a select group of investors rat
 
 
 ## Secondary Trading
-(from img, extra info here)
-
 ### Ownership Snapshots
 Ownership snapshots are essential for maintaining accurate records of dividend distributions and voting rights. These snapshots ensure that shareholder entitlements are correctly allocated.
 
