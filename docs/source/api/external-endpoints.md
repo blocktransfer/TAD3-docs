@@ -1,40 +1,27 @@
-# External Endpoints
+# Public-read API inventory
 
-These handlers are deployed under the public API surface. They either expose market intelligence sourced from Horizon or broker read-only access to the `PII` table for authorized operators.
+This inventory describes public-read interfaces, not a declaration of what any current Syndicate deployment exposes. It separates upstream Stellar interfaces documented by their operator from Syndicate paths recorded in the prior public documentation. No production Syndicate calls were made.
 
-## `external/federation`
-- **Route**: `GET /federation?q={value}&type={NAME|PLUS|ID}`
-- **Purpose**: Resolve BlockTransfer federation addresses into Stellar public keys (and optionally residency metadata).
-- **Auth**: None. Response varies by `type`:
-  - `NAME`: Requires `{investorAccount}*BLOCKTRANSFER.COM`; returns `stellar_address` and resolved `account_id`.
-  - `PLUS`: Accepts an internal account string; returns `PK` and the account's home country.
-  - `ID`: Not implemented; responds with HTTP 501.
-- **Failure modes**: 400 for malformed input, 404 when the account is missing, 500 on DynamoDB/Horizon errors.
+## Verified upstream interfaces
 
-## `external/getAssetInfo`
-- **Route**: `GET /assets/{code}` where `{code}` is either an asset code or numeric CIK.
-- **Purpose**: If `{code}` is alpha-numeric, summarizes outstanding supply for the issuer's asset by summing unrestricted balances, claimable balances, and liquidity pools. If numeric, enumerates all asset codes assigned to that CIK using `stellar.toml`.
-- **Dependencies**: Horizon assets endpoint and `https://blocktransfer.com/.well-known/stellar.toml`.
-- **Failure modes**: 404 when the asset or issuer cannot be resolved.
+| Public interface | Use |
+| --- | --- |
+| [SEP-2 Federation](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md) | Resolve a Stellar address (a name and domain) through the federation server advertised for that domain. Only submit addresses you are authorized to use. |
+| [Horizon asset list](https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-all-assets) | Query on-ledger asset records. Use both the asset code and the Stellar issuer account to identify a classic asset unambiguously. |
+| [Horizon account list](https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-all-accounts) | Read public Stellar account information with appropriate filters and pagination. |
+| [Horizon claimable balance list](https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-all-claimable-balances) | Read public claimable balance records as a separate ledger collection. |
 
-## `external/getNumOutstanding`
-- **Route**: `GET /assets/{code}/outstanding`
-- **Purpose**: Lightweight variant that returns the total outstanding supply as a string. Shares the same Horizon aggregation logic as `getAssetInfo` but omits TOML lookups.
-- **Notes**: Returns `0` if the asset cannot be found on Horizon.
+Horizon results reflect what its API indexes. They are not a transfer agent register or a statement of legal ownership. An application that computes totals should document exactly which on-ledger balances it includes and whether it covers off-ledger or contract-held positions.
 
-## `external/getLedgerBalances`
-- **Route**: `GET /assets/{code}/balances`
-- **Purpose**: Walks Horizon account and claimable balance collections, returning a JSON map keyed by account ID with `unrestricted` and optional `restricted` balances.
-- **Pagination**: Iteratively follows Horizon's `_links.next` URL until all pages have been loaded.
-- **Extension points**: Placeholder for adding Soroban contract-held totals once those ledgers go live.
+## Previously documented Syndicate paths
 
-## `external/getPII`
-- **Route**: `GET /pii/{PK}`
-- **Auth**: API Gateway `AWS_IAM` (the Lambda expects IAM-signed requests).
-- **Purpose**: Fetches a single investor profile from the `PII` table by primary key. Returns the DynamoDB item on success; emits `404` when absent.
+The previous TAD3 docs described [stellar-address lookup](https://github.com/blocktransfer/TAD3-docs/blob/d7938a83a154c9bd76ed89a7c3f36bf962557b51/docs/source/api/external-endpoints.md#L9) and [on-ledger asset reads](https://github.com/blocktransfer/TAD3-docs/blob/d7938a83a154c9bd76ed89a7c3f36bf962557b51/docs/source/api/external-endpoints.md#L14-L28). It does not establish a current public deployment, response contract, or rate limit. Use the upstream references above until the service owner pins an explicitly published gateway contract and base URL.
 
-## `external/getBatchPII`
-- **Route**: `GET /pii?PKs=PK1,PK2,...`
-- **Auth**: API Gateway `AWS_IAM`.
-- **Purpose**: Batch-fetch up to 100 records from `PII` using DynamoDB's `BatchGetItem`.
-- **Behavior**: Responds with the raw DynamoDB items when all keys are present; returns `404` listing the missing PKs; raises `400` if the query string is absent; bubbles `500` for other failures.
+| Method and path | Operation described in that revision |
+| --- | --- |
+| `GET /federation` with `type=NAME` | Resolve a BlockTransfer Stellar address to a public account identifier. |
+| `GET /assets/{code}` | Look up a public on-ledger asset summary; the historical document also describes an issuer CIK lookup. |
+| `GET /assets/{code}/outstanding` | Read an on-ledger supply aggregate; do not assume it includes all registered shares. |
+| `GET /assets/{code}/balances` | Read an asset's on-ledger balance aggregate. |
+
+Include a route in the published contract only once its public visibility, upstream or owned schema, supported inputs, rate limits, and versioned base URL are verified. Exclude private, operator-only, or identity-enriching modes from public examples and inventories.
